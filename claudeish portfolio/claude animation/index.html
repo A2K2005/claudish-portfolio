@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f5ef" />
+    <meta name="description" content="Four playful Claude mascot animations, recreated with live SVG and GSAP. No videos, just little rectangles in motion." />
+    <title>Claude, in motion</title>
+  </head>
+  <body>
+    <div class="page">
+      <header><a class="brand" href="./" aria-label="Claude in motion home"><span class="asterisk" aria-hidden="true">✳</span> A little motion study</a><a class="source-link" href="https://ayotomcs.me/claude-mascot" target="_blank" rel="noreferrer">The original inspiration <span aria-hidden="true">↗</span></a></header>
+      <main>
+        <section class="intro"><div><p class="eyebrow">RECTANGLES WITH PERSONALITY</p><h1>Claude, <em>in motion.</em></h1><p class="description">A curious little character. Four little adventures.<br>Entirely SVG, brought to life with code.</p></div><div class="intro-note"><span class="live-dot"></span> LIVE ANIMATION<span class="note-sub">No videos. No GIFs.</span></div></section>
+        <div class="toolbar"><div class="playback"><button id="toggle" class="primary" aria-pressed="false">Ⅱ <span>Pause all</span></button><button id="restart" aria-label="Replay all animations">↻ <span>Replay</span></button></div><label class="speed-label" for="speed">Playback <select id="speed"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1× speed</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label></div>
+        <section class="gallery" aria-label="Animated mascot collection">
+          <article class="card walking"><div class="card-top"><span>01 / THE EXPLORER</span><span class="tech">SVG + GSAP</span></div><div class="stage" id="walking" role="img" aria-label="Claude looks around, walks, crouches and jumps across the stage"></div><div class="card-bottom"><div><h2>A little curiosity</h2><p>Look. Wander. Take a leap.</p></div><button class="replay-one" data-scene="walking" aria-label="Replay walking animation">↻</button></div><div class="progress"><i></i></div></article>
+          <article class="card flag"><div class="card-top"><span>02 / THE CHEERLEADER</span><span class="tech">12 FLAG FRAMES</span></div><div class="stage" id="flag" role="img" aria-label="Claude sways and waves a checkered flag"></div><div class="card-bottom"><div><h2>Go on. You’ve got this.</h2><p>A tiny flag. A lot of enthusiasm.</p></div><button class="replay-one" data-scene="flag" aria-label="Replay flag animation">↻</button></div><div class="progress"><i></i></div></article>
+          <article class="card confetti"><div class="card-top"><span>03 / THE CELEBRATION</span><span class="tech">FRAME BY FRAME</span></div><div class="stage" id="confetti" role="img" aria-label="Claude stomps and throws colorful confetti from side to side"></div><div class="card-bottom"><div><h2>Little wins, big feelings.</h2><p>There’s always a reason to celebrate.</p></div><button class="replay-one" data-scene="confetti" aria-label="Replay confetti animation">↻</button></div><div class="progress"><i></i></div></article>
+          <article class="card gym"><div class="card-top"><span>04 / THE WORKOUT</span><span class="tech">36 DRAWN FRAMES</span></div><div class="stage" id="gym" role="img" aria-label="Claude picks up a dumbbell, performs two repetitions, then puts it down"></div><div class="card-bottom"><div><h2>One more rep.</h2><p>Small steps. Surprisingly strong.</p></div><button class="replay-one" data-scene="gym" aria-label="Replay workout animation">↻</button></div><div class="progress"><i></i></div></article>
+        </section>
+        <p class="motion-note" id="motion-note">Made of rectangles. Full of character.</p>
+      </main>
+      <footer><p>Character by Anthropic. SVG artwork by <a href="https://ayotomcs.me/claude-mascot" target="_blank" rel="noreferrer">Ayotomiwa Wale-Durojaye ↗</a></p><a href="https://tympanus.net/codrops/2026/05/05/reverse-engineering-claude-ais-mascot-animations-with-svg-and-gsap/" target="_blank" rel="noreferrer">Behind the motion ↗</a></footer>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
