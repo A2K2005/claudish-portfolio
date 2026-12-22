@@ -1,0 +1,90 @@
+@import './base.css';
+
+body { background: var(--paper); color: var(--ink); }
+
+/* ---------- prototype only ---------- */
+.try { padding: 64px var(--edge) 96px; }
+.try h1 { margin: 0 0 8px; font-size: 36px; font-weight: 500; line-height: 40px; letter-spacing: -.02em; }
+.try p { margin: 0 0 24px; color: var(--ink-soft); }
+.try div { display: flex; flex-wrap: wrap; gap: 8px; }
+.try button {
+  min-block-size: 44px;
+  padding: 8px 16px;
+  border: 0;
+  background: var(--row);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.try button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+@media (hover: hover) { .try button:not([aria-pressed="true"]):hover { background: var(--row-hover); } }
+
+/* ---------- footer ---------- */
+.footer {
+  --cell: 4px;
+  --sky: #0b2621;
+  --fg: #eef3ea;
+  --fg-soft: #a9bdb1;
+  position: relative;
+  overflow: hidden;
+  background: var(--sky);
+  color: var(--fg);
+}
+@media (max-width: 760px) { .footer { --cell: 3px; } }
+@media (min-width: 1700px) { .footer { --cell: 5px; } }
+.footer :focus-visible { outline-color: currentColor; }
+
+/* The page above crumbles into the sky in the same pixels as the drawing. */
+.footer::before {
+  content: "";
+  display: block;
+  block-size: calc(var(--cell) * 8);
+  background: var(--paper);
+  --crumble: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 8' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h48v2H0zM0 2h7v2H0zM10 2h14v1H10zM27 2h9v3h-9zM39 2h9v2h-9zM1 4h3v2H1zM13 3h5v3h-5zM21 4h2v2h-2zM29 5h4v2h-4zM42 4h3v1h-3zM15 7h1v1h-1zM36 6h2v1h-2zM8 6h1v1H8zM44 6h1v1h-1z'/%3E%3C/svg%3E");
+  -webkit-mask: var(--crumble) 0 0 / calc(var(--cell) * 48) calc(var(--cell) * 8) repeat-x;
+  mask: var(--crumble) 0 0 / calc(var(--cell) * 48) calc(var(--cell) * 8) repeat-x;
+}
+
+.footer-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 32px 64px;
+  padding: 56px var(--edge) 32px;
+}
+.footer-top h2 { margin: 0; font-size: 20px; font-weight: 400; line-height: 28px; color: var(--fg-soft); }
+.mail {
+  display: inline-block;
+  padding-block: 4px;
+  font-size: clamp(1.75rem, 4.4vw, 4rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -.02em;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.footer-links { display: flex; flex-wrap: wrap; gap: 0 24px; margin: 0; padding: 0; list-style: none; }
+.footer-links a { display: block; padding-block: 12px; text-decoration: none; }
+@media (hover: hover) {
+  .mail:hover, .footer-links a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+}
+.now { display: flex; flex-wrap: wrap; gap: 0 12px; margin: 0; padding: 0 var(--edge); color: var(--fg-soft); font-variant-numeric: tabular-nums; }
+.now strong { color: var(--fg); font-weight: 500; }
+
+.stage { position: relative; block-size: calc(var(--cell) * 124); }
+.stage canvas { position: absolute; inset: 0; block-size: 100%; image-rendering: pixelated; }
+.stage canvas { inline-size: auto; }
+
+/* Feet on the footpath, three pixels up from the bottom edge. */
+.mascot { position: absolute; inset-block-end: calc(var(--cell) * 3); inset-inline-start: 24%; }
+.mascot[data-cast="peek"] { inset-inline-start: 0; }
+.mascot[data-cast="float"] { inset-inline-start: 14%; }
+.mascot .umbrella { display: none; }
+.mascot.has-umbrella .umbrella { display: block; --x: 6; --w: 30; --h: 26; }
+
+.credit { position: absolute; inset-block-end: 0; inset-inline-end: 0; margin: 0; padding: 0 12px; background: var(--sky); font-size: 12px; line-height: 24px; }
+@media (max-width: 760px) {
+  .footer-top { padding-block: 40px 24px; }
+  .try { padding-block: 40px 56px; }
+}

@@ -1,39 +1,4 @@
-@import './fonts/instrument-sans.css';
-
-:root {
-  /* Change these to re-skin the hero. --mark is the sprite's own orange and belongs to the mascot and its agents. */
-  --wall: #10352e;
-  --on-wall: #eef3ea;
-  --on-wall-soft: #b4c6bb;
-  --paper: #f2f4ee;
-  --row: #e3e8de;
-  --row-hover: #d6ddd0;
-  --ink: #12211d;
-  --ink-soft: #4a5b54;
-  --mark: #d87756;
-  /* One sprite pixel. Whole numbers keep the pixel grid even. */
-  --cell: 6px;
-  /* Page edge. Every other space is a multiple of 4. */
-  --edge: 32px;
-  --ease: cubic-bezier(.22, 1, .36, 1);
-}
-@media (max-width: 760px) { :root { --cell: 5px; --edge: 20px; } }
-@media (min-width: 1200px) { :root { --cell: 8px; --edge: 56px; } }
-@media (min-width: 1700px) { :root { --cell: 10px; --edge: 80px; } }
-
-*, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body {
-  margin: 0;
-  background: var(--wall);
-  color: var(--on-wall);
-  font-family: "Instrument Sans", system-ui, sans-serif;
-  font-size: 16px;
-  line-height: 24px;
-  -webkit-font-smoothing: antialiased;
-}
-a { color: inherit; }
-:focus-visible { outline: 2px solid var(--mark); outline-offset: 4px; }
+@import './base.css';
 
 /* ---------- layout: words on the left, centred against the window on the right ---------- */
 .hero {
@@ -121,7 +86,7 @@ a { color: inherit; }
 }
 
 /* ---------- mascot ---------- */
-/* The button is the standing body's footprint; each scene's svg is placed so the body stays put. */
+/* The button is the standing body's footprint. Sprite rules are in base.css. */
 .mascot {
   position: absolute;
   inset-block-end: 100%;
@@ -134,17 +99,6 @@ a { color: inherit; }
   cursor: pointer;
   touch-action: manipulation;
 }
-.mascot svg {
-  position: absolute;
-  inset-block-end: 0;
-  inset-inline-start: calc(var(--cell) * var(--x, 0));
-  inline-size: calc(var(--cell) * var(--w, 24));
-  block-size: calc(var(--cell) * var(--h, 16));
-  pointer-events: none;
-}
-.mascot svg[hidden] { display: none; }
-.mascot svg > g { display: none; }
-.mascot svg > g:first-child { display: inline; }
 
 .replay {
   display: block;

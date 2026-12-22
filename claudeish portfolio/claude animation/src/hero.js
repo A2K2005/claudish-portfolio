@@ -1,5 +1,6 @@
 import { gsap } from 'gsap';
 import './hero.css';
+import { clip, player, range, sprite } from './mascot.js';
 // Loaded as a plain script, not imported: bundled as a module it never defines window.CursorSwarm.
 import swarmUrl from '../vendor/cursor-swarm.js?url';
 import laptopSvg from '../assets/clawd/laptop.svg?raw';
@@ -19,36 +20,9 @@ const store = {
   set seen(on) { try { on ? sessionStorage.setItem(SEEN, '1') : sessionStorage.removeItem(SEEN); } catch { /* private mode */ } },
 };
 
-// A sprite is one <svg> whose <g data-ms> children are frames, each held for its own time.
-// Same frame format as src/main.js; the gallery's player is tied to its cards, so it is repeated here.
-function sprite(markup) {
-  mascot.insertAdjacentHTML('beforeend', markup);
-  const svg = mascot.lastElementChild;
-  const [x, , w, h] = svg.getAttribute('viewBox').split(/\s+/).map(Number);
-  svg.setAttribute('aria-hidden', 'true');
-  svg.style.setProperty('--x', x);
-  svg.style.setProperty('--w', w);
-  svg.style.setProperty('--h', h);
-  svg.hidden = true;
-  return { svg, frames: [...svg.children] };
-}
-
-// A clip plays some of a sprite's frames in the given order.
-function clip({ svg, frames }, order, vars = {}) {
-  const tl = gsap.timeline({ paused: true, ...vars });
-  let at = 0;
-  order.forEach(index => {
-    const hold = Number(frames[index].dataset.ms) / 1000;
-    tl.set(frames, { display: i => (i === index ? 'inline' : 'none') }, at).to({}, { duration: hold }, at);
-    at += hold;
-  });
-  return { svg, tl };
-}
-
-const range = (from, to) => Array.from({ length: to - from + 1 }, (_, i) => from + i);
-const laptop = sprite(laptopSvg);
-const wave = sprite(waveSvg);
-const eyes = sprite(eyesSvg);
+const laptop = sprite(mascot, laptopSvg);
+const wave = sprite(mascot, waveSvg);
+const eyes = sprite(mascot, eyesSvg);
 const clips = {
   // laptop.svg: 0-11 wink and pull the laptop out, 12-29 type, 30-35 put it away.
   open: clip(laptop, range(0, 11)),
@@ -58,17 +32,10 @@ const clips = {
   wave: clip(wave, [...range(0, 13), 1, 0]),
   // The same wave without the still first frame, so arriving visitors get it straight away.
   hello: clip(wave, [...range(1, 13), 1]),
-  eyes: clip(eyes, range(0, eyes.frames.length - 1), { repeat: -1, repeatDelay: 2.5 }),
+  eyes: clip(eyes, undefined, { repeat: -1, repeatDelay: 2.5 }),
 };
 
-function show(name, { play = true, then } = {}) {
-  const current = clips[name];
-  Object.values(clips).forEach(c => { if (c !== current) c.tl.pause(); });
-  [laptop, wave, eyes].forEach(s => { s.svg.hidden = s.svg !== current.svg; });
-  current.tl.eventCallback('onComplete', then || null);
-  // Just past zero draws the first frame even when the clip stays paused.
-  play ? current.tl.restart() : current.tl.pause(.001);
-}
+const show = player(clips);
 
 let building = false;
 const idle = () => (reducedMotion ? show('wave', { play: false }) : show('eyes'));

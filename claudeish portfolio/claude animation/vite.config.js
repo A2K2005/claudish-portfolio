@@ -1,6 +1,6 @@
 import { defineConfig } from 'vite';
 
-// Two pages: the mascot gallery and the hero prototype.
+// The mascot gallery and one page per portfolio section prototype.
 export default defineConfig({
-  build: { rollupOptions: { input: ['index.html', 'hero.html'] } },
+  build: { rollupOptions: { input: ['index.html', 'hero.html', 'footer.html'] } },
 });
