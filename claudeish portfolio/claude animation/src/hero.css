@@ -1,0 +1,210 @@
+@import './fonts/instrument-sans.css';
+
+:root {
+  /* Change these to re-skin the hero. --mark is the sprite's own orange and belongs to the mascot and its agents. */
+  --wall: #10352e;
+  --on-wall: #eef3ea;
+  --on-wall-soft: #b4c6bb;
+  --paper: #f2f4ee;
+  --row: #e3e8de;
+  --row-hover: #d6ddd0;
+  --ink: #12211d;
+  --ink-soft: #4a5b54;
+  --mark: #d87756;
+  /* One sprite pixel. Whole numbers keep the pixel grid even. */
+  --cell: 6px;
+  /* Page edge. Every other space is a multiple of 4. */
+  --edge: 32px;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+}
+@media (max-width: 760px) { :root { --cell: 5px; --edge: 20px; } }
+@media (min-width: 1200px) { :root { --cell: 8px; --edge: 56px; } }
+@media (min-width: 1700px) { :root { --cell: 10px; --edge: 80px; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--wall);
+  color: var(--on-wall);
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--mark); outline-offset: 4px; }
+
+/* ---------- layout: words on the left, centred against the window on the right ---------- */
+.hero {
+  display: grid;
+  isolation: isolate;
+  min-block-size: min(96svh, 78vw);
+  padding: var(--edge);
+  column-gap: 64px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  grid-template-rows: auto 1fr auto auto auto 1fr;
+  grid-template-areas:
+    "menu    menu"
+    ".       work"
+    "title   work"
+    "context work"
+    "action  work"
+    ".       work";
+}
+.hero > * { margin: 0; min-inline-size: 0; }
+
+.menu {
+  grid-area: menu;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 24px;
+  margin-block-end: 32px;
+}
+.menu a { padding-block: 12px; text-decoration: none; }
+.menu .home { font-size: 18px; font-weight: 600; }
+.menu .links { display: flex; gap: 24px; }
+@media (hover: hover) { .menu .links a:hover { text-decoration: underline; text-underline-offset: 4px; } }
+
+.title {
+  grid-area: title;
+  max-inline-size: 9em;
+  font-size: clamp(2.5rem, 5.2vw, 5rem);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+.context {
+  grid-area: context;
+  max-inline-size: 30rem;
+  margin-block-start: 20px;
+  color: var(--on-wall-soft);
+  font-size: 20px;
+  line-height: 28px;
+}
+.action { grid-area: action; margin-block-start: 32px; }
+.work {
+  grid-area: work;
+  align-self: center;
+  /* Room for the mascot standing on the window's top edge. */
+  padding-block-start: calc(var(--cell) * 24);
+}
+
+/* ---------- the window the agents build in ---------- */
+/* Corners are square on purpose, to match the sprite's pixels. */
+.window { position: relative; padding: 24px; background: var(--paper); color: var(--ink); }
+.pre-build #build { opacity: 0; }
+
+.win-title { margin: 0 0 12px; color: var(--ink-soft); font-size: 14px; font-weight: 500; line-height: 20px; }
+.projects { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.project {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 4px 16px;
+  padding: 16px 20px;
+  background: var(--row);
+  text-decoration: none;
+}
+.p-name { font-size: 28px; font-weight: 500; line-height: 32px; }
+.p-kind { color: var(--ink-soft); font-size: 14px; line-height: 20px; }
+.p-desc { grid-column: 1 / -1; color: var(--ink-soft); }
+@media (hover: hover) {
+  .project { transition: background-color 160ms var(--ease); }
+  /* The agents blank the rows before drawing them; a transition would show that as a grey flash. */
+  .is-building .project { transition: none; }
+  .project:hover { background: var(--row-hover); }
+  .project:hover .p-name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+}
+
+/* ---------- mascot ---------- */
+/* The button is the standing body's footprint; each scene's svg is placed so the body stays put. */
+.mascot {
+  position: absolute;
+  inset-block-end: 100%;
+  inset-inline-end: calc(var(--cell) * 14);
+  inline-size: calc(var(--cell) * 24);
+  block-size: calc(var(--cell) * 16);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.mascot svg {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: calc(var(--cell) * var(--x, 0));
+  inline-size: calc(var(--cell) * var(--w, 24));
+  block-size: calc(var(--cell) * var(--h, 16));
+  pointer-events: none;
+}
+.mascot svg[hidden] { display: none; }
+.mascot svg > g { display: none; }
+.mascot svg > g:first-child { display: inline; }
+
+.replay {
+  display: block;
+  margin: 8px 0 0 auto;
+  padding: 12px 0;
+  border: 0;
+  background: none;
+  color: var(--on-wall-soft);
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+  /* Keeps its space while hidden, so the window does not move when it appears. */
+  visibility: hidden;
+}
+.replay.is-ready { visibility: visible; }
+@media (hover: hover) {
+  .replay { transition: color 160ms var(--ease); }
+  .replay:hover { color: var(--on-wall); }
+}
+
+/* ---------- main action: paper on the wall, so the orange stays with the mascot ---------- */
+.cta {
+  display: inline-block;
+  padding: 12px 20px;
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 500;
+  text-align: center;
+  text-decoration: none;
+  touch-action: manipulation;
+  transition: background-color 160ms var(--ease), transform 160ms var(--ease);
+}
+.cta:active { transform: scale(.98); }
+@media (hover: hover) { .cta:hover { background: var(--row); } }
+@media (prefers-reduced-motion: reduce) { .cta, .project, .replay { transition: none; } }
+
+/* ---------- stub for whatever comes next ---------- */
+.next { padding: 96px var(--edge); background: var(--paper); color: var(--ink); }
+.next h2 { margin: 0 0 8px; font-size: 36px; font-weight: 500; line-height: 40px; letter-spacing: -.02em; }
+.next p { margin: 0; color: var(--ink-soft); }
+
+/* ---------- phones: the words and the action first, then the window ---------- */
+@media (max-width: 760px) {
+  .hero {
+    min-block-size: 0;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas: "menu" "title" "context" "action" "work";
+  }
+  .menu { margin-block-end: 48px; }
+  .title { max-inline-size: none; }
+  .context { font-size: 18px; }
+  .cta { display: block; }
+  /* Just the mascot's height above the window; the laptop flies in over the gap. */
+  .work { margin-block-start: 32px; padding-block-start: calc(var(--cell) * 17); }
+  .window { padding: 16px; }
+  .project { padding: 12px 16px; }
+  .p-name { font-size: 22px; line-height: 28px; }
+  .next { padding-block: 64px; }
+}

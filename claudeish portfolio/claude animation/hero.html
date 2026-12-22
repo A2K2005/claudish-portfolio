@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#10352e" />
+    <meta name="description" content="Hero prototype with placeholder copy." />
+    <title>Hero prototype</title>
+    <script>
+      // Hide the list before first paint only when the build animation is going to run.
+      try {
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !sessionStorage.getItem('hero-built')) {
+          document.documentElement.classList.add('pre-build');
+          // Safety net: if the script never arrives, the list still shows. src/hero.js cancels it when it takes over.
+          window.preBuildTimer = setTimeout(function () { document.documentElement.classList.remove('pre-build'); }, 3000);
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <!-- All copy on this page is placeholder. -->
+    <section class="hero" id="hero">
+      <nav class="menu" aria-label="Main">
+        <a class="home" href="./hero.html" rel="home">Your Name</a>
+        <div class="links"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+      </nav>
+
+      <h1 class="title">Product manager who also builds</h1>
+      <p class="context">Two sentences about you go here. The list beside this is placeholder too.</p>
+
+      <div class="work">
+        <div class="window">
+          <button class="mascot" id="mascot" type="button" aria-label="Wave" data-cs-ignore></button>
+          <div id="build">
+            <p class="win-title">Projects</p>
+            <ol class="projects">
+              <!-- The spaces between the spans keep the link's spoken name from running together. -->
+              <li><a class="project" href="#work"><span class="p-name">Project one</span> <span class="p-kind">Kind of thing</span> <span class="p-desc">One line about what it is</span></a></li>
+              <li><a class="project" href="#work"><span class="p-name">Project two</span> <span class="p-kind">Kind of thing</span> <span class="p-desc">One line about what it is</span></a></li>
+              <li><a class="project" href="#work"><span class="p-name">Project three</span> <span class="p-kind">Kind of thing</span> <span class="p-desc">One line about what it is</span></a></li>
+            </ol>
+          </div>
+        </div>
+        <button class="replay" id="replay" type="button">Watch it build again</button>
+      </div>
+
+      <div class="action"><a class="cta" href="#work">See the work</a></div>
+    </section>
+
+    <section class="next" id="work">
+      <h2>Work</h2>
+      <p>The next section starts here. It is not part of this prototype.</p>
+    </section>
+
+    <script type="module" src="/src/hero.js"></script>
+  </body>
+</html>
