@@ -5,6 +5,20 @@ import flagSvg from '../assets/flag.svg?raw';
 import confettiSvg from '../assets/confetti.svg?raw';
 import gymSvg from '../assets/gym.svg?raw';
 
+// Each file in assets/clawd is a scene, named after its card's id.
+const clawdSvgs = import.meta.glob('../assets/clawd/*.svg', { query: '?raw', import: 'default', eager: true });
+const cellSize = 5;
+// Clawd scenes that cross the stage: the cells one step cycle covers, which keeps
+// the feet from sliding, its tempo, and which way the artwork faces.
+const travellers = {
+  'crab-walk': { cells: 7, tempo: .7 },
+  walk: { cells: 7 },
+  run: { cells: 8, tempo: .5 },
+  skate: { cells: 14, facing: -1 },
+};
+// Lurk begins and ends off stage; starting mid-peek keeps a paused card from looking empty.
+const firstFrames = { lurk: 11 };
+
 const scenes = new Map();
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let paused = reducedMotion.matches;
@@ -24,9 +38,9 @@ function mount(name, markup) {
   return svg;
 }
 
+// One tween swaps the whole set, so no playhead position can land between hiding and showing.
 function frameAt(timeline, frames, index, at) {
-  timeline.set(frames, { display: 'none' }, at);
-  timeline.set(frames[index], { display: 'inline' }, at);
+  timeline.set(frames, { display: i => (i === index ? 'inline' : 'none') }, at);
 }
 
 function register(name, timeline) {
@@ -161,10 +175,69 @@ function buildGym() {
   register('gym', tl);
 }
 
+// Clawd sprites keep each drawing's hold on its frame, so the artwork owns its timing.
+function playFrames(timeline, frames, order, at, tempo = 1) {
+  order.forEach(index => {
+    const hold = Number(frames[index].dataset.ms) / 1000 * tempo;
+    frameAt(timeline, frames, index, at);
+    timeline.to({}, { duration: hold }, at);
+    at += hold;
+  });
+  return at;
+}
+
+function mountSprite(name, markup) {
+  const svg = mount(name, markup);
+  svg.style.height = `${svg.viewBox.baseVal.height * cellSize}px`;
+  return svg;
+}
+
+function buildSprite(name, markup, firstFrame = 0) {
+  const frames = [...mountSprite(name, markup).children];
+  const order = frames.map((_, i) => (i + firstFrame) % frames.length);
+  const tl = gsap.timeline({ repeat: -1, paused: true });
+  gsap.set(frames, { display: 'none' });
+  playFrames(tl, frames, order, 0);
+  register(name, tl);
+}
+
+function buildTraveller(name, markup, { cells, tempo = 1, facing = 1 }) {
+  const svg = mountSprite(name, markup);
+  const frames = [...svg.children];
+  // Frame 0 stands still; the others are one step cycle.
+  const step = [...frames.keys()].slice(1);
+  const stride = cells * cellSize;
+  const width = svg.viewBox.baseVal.width * cellSize;
+  const room = (document.getElementById(name).clientWidth - width) / 2 - 12;
+  const reach = Math.max(1, Math.floor(room / stride));
+  const tl = gsap.timeline({ repeat: -1, paused: true });
+  gsap.set(frames, { display: 'none' });
+  let time = 0;
+  let position = 0;
+  [reach, -reach, 0].forEach(target => {
+    time = playFrames(tl, frames, [0], time, 2);
+    const cycles = Math.abs(target - position);
+    const departure = time;
+    tl.set(svg, { scaleX: facing * Math.sign(target - position) }, departure);
+    for (let i = 0; i < cycles; i++) time = playFrames(tl, frames, step, time, tempo);
+    tl.to(svg, { x: target * stride, duration: time - departure, ease: 'none' }, departure);
+    position = target;
+  });
+  register(name, tl);
+}
+
 buildWalking();
 buildFlag();
 buildConfetti();
 buildGym();
+// Scenes that cross the stage measure it, so they are rebuilt when it changes width.
+const measured = { walking: buildWalking };
+Object.entries(clawdSvgs).forEach(([path, markup]) => {
+  const name = path.split('/').pop().replace('.svg', '');
+  if (!travellers[name]) return buildSprite(name, markup, firstFrames[name]);
+  measured[name] = () => buildTraveller(name, markup, travellers[name]);
+  measured[name]();
+});
 
 const toggle = document.getElementById('toggle');
 function updatePlayback() {
@@ -172,9 +245,13 @@ function updatePlayback() {
   toggle.innerHTML = paused ? '▶ <span>Play all</span>' : 'Ⅱ <span>Pause all</span>';
   toggle.setAttribute('aria-pressed', String(paused));
 }
+// Landing just after zero draws the first frame and resets the progress bar even while paused.
+function replay(timeline) {
+  timeline.restart().seek(.001, false);
+}
 toggle.addEventListener('click', () => { paused = !paused; updatePlayback(); });
 document.getElementById('restart').addEventListener('click', () => {
-  scenes.forEach(tl => tl.restart());
+  scenes.forEach(replay);
   updatePlayback();
 });
 document.getElementById('speed').addEventListener('change', event => {
@@ -182,21 +259,24 @@ document.getElementById('speed').addEventListener('change', event => {
   updatePlayback();
 });
 document.querySelectorAll('.replay-one').forEach(button => button.addEventListener('click', () => {
-  scenes.get(button.dataset.scene).restart();
+  replay(scenes.get(button.dataset.scene));
   updatePlayback();
 }));
 document.addEventListener('visibilitychange', updatePlayback);
 reducedMotion.addEventListener('change', event => { paused = event.matches; updatePlayback(); });
-let walkingWidth = document.getElementById('walking').clientWidth;
-new ResizeObserver(([entry]) => {
-  const width = Math.round(entry.contentRect.width);
-  if (width === walkingWidth) return;
-  walkingWidth = width;
-  scenes.get('walking').kill();
-  buildWalking();
-  scenes.get('walking').seek(.001);
-  updatePlayback();
-}).observe(document.getElementById('walking'));
+Object.entries(measured).forEach(([name, build]) => {
+  const stage = document.getElementById(name);
+  let stageWidth = stage.clientWidth;
+  new ResizeObserver(([entry]) => {
+    const width = Math.round(entry.contentRect.width);
+    if (width === stageWidth) return;
+    stageWidth = width;
+    scenes.get(name).kill();
+    build();
+    scenes.get(name).seek(.001);
+    updatePlayback();
+  }).observe(stage);
+});
 if (paused) document.getElementById('motion-note').textContent = 'Reduced motion is on. Press Play all when you’re ready.';
 // Render the first frame even when motion preferences disable autoplay.
 scenes.forEach(tl => tl.seek(.001));
