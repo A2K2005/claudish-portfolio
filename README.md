@@ -7,9 +7,16 @@ claudeish portfolio/
 └── claude animation/
     ├── assets/       # extracted SVG geometry, with the Clawd sprites in clawd/
     ├── src/          # GSAP animation orchestration and styles
-    ├── index.html
+    ├── vendor/       # cursor-swarm.js, used by the hero
+    ├── index.html    # the gallery
+    ├── hero.html     # portfolio hero prototype, placeholder copy
     └── package.json
+references/
+├── REFERENCES.md     # ranked portfolio references, by section
+└── sheets-sm/        # screenshots used in it
 ```
+
+With the dev server running, the hero is at `/hero.html`.
 
 ## Run the animation gallery
 
@@ -21,18 +28,18 @@ npm run dev
 
 ## Suggested portfolio use
 
-Use only one or two scenes so they feel intentional:
+Give each section the one scene that matches its theme:
 
-- **Workout** in a work-experience section, alongside a short note about sustained effort or growth.
-- **Celebration** after project outcomes, launches, awards, or a successful contact submission.
-- **Explorer** in an About or project-introduction section.
-- **Cheerleader** next to a contact CTA.
-- **Greeter** in the hero or an About section.
-- **Builder** beside projects or technical work.
-- **Lurker** at the edge of a footer or an empty state.
-- **Thinker** or **Inventor** beside a case study's problem and insight.
-- **Guide** pointing at the next section or a CTA.
-- **Napper** or **Overthinker** on a 404 page.
+- **Greeter** ("Oh, hello there.") when a visitor arrives, then **Builder** while the hero assembles.
+- **Workout** ("One more rep.") in work experience.
+- **Scout** in About.
+- **Classic** beside projects.
+- **Thinker**, **Inventor** and **Celebration** at a case study's problem, insight and result.
+- **Cheerleader** in contact.
+- **Lurker** at the edge of the footer.
+- **Overthinker** on a 404 page.
+
+The full map, with reasons and layouts to borrow, is in section 11.4 of [the references](references/REFERENCES.md).
 
 Animations should enter once, remain small, offer replay on click, and respect reduced-motion preferences. The source is an unofficial Claude-mascot recreation, so retain attribution and confirm reuse permission before publishing.
 
