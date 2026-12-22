@@ -10,13 +10,14 @@ claudeish portfolio/
     ├── vendor/       # cursor-swarm.js, used by the hero
     ├── index.html    # the gallery
     ├── hero.html     # portfolio hero prototype, placeholder copy
+    ├── footer.html   # footer prototype: a pixel Gurgaon that follows the real weather
     └── package.json
 references/
 ├── REFERENCES.md     # ranked portfolio references, by section
 └── sheets-sm/        # screenshots used in it
 ```
 
-With the dev server running, the hero is at `/hero.html`.
+With the dev server running, the hero is at `/hero.html` and the footer at `/footer.html`. To move the footer to another city, change `CITY` in `src/footer.js`.
 
 ## Run the animation gallery
 

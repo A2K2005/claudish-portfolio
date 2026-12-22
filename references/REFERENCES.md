@@ -20,7 +20,7 @@
 
 | # | Site | Why it ranks here | Seen |
 |---|------|-------------------|------|
-| 1 | [cydstumpel.nl](https://cydstumpel.nl/) | One doodle style runs from hero to case page to footer. Ranks first in three sections: hero, projects and footer. | WATCHED |
+| 1 | [cydstumpel.nl](https://cydstumpel.nl/) | One doodle style runs from hero to case page to footer. Ranks first in two sections, hero and projects, and second for footer. | WATCHED |
 | 2 | [jackiezhang.co.za](https://jackiezhang.co.za/) | Paper, stamps and chalk doodles carry every page, including About. Second in hero, projects and About. Motion is modest; the identity does the work. | WATCHED |
 | 3 | [hipuku.dev](https://hipuku.dev/) | A colour system, not a decoration: each section owns a colour family and it shows up in the logo, nav, cards and links. | WATCHED |
 | 4 | [andreas.vision](https://andreas.vision/) | Pixel-art frame + serif italic + the best case-study page I opened. | WATCHED |
@@ -153,7 +153,7 @@ I opened four. Ranked:
 
 ### 2.6 About
 
-1. **nelsonlai.dev/about** — A "slide viewer" device with four small dioramas, each a chapter (thumbnails 01–04, caption with place · year · title). Then "My story" and "Experience" in a label-left, text-right layout. *Why:* a life story told as four pictures, with no photo of the person.
+1. **nelsonlai.dev/about** — A tilted grey "slide viewer" gadget with an orange lever and a small counter (01 / 04). Pull the lever, tap the screen, or pick one of four numbered slide cards on the left; the next slide slides up into the screen and the caption changes. *Why:* it feels like handling an object, and the cards show you what is in it. *How it is made:* no 3D code. Three flat pictures are stacked: the gadget body, the slide, and the lever. *Catch:* the pictures themselves are detailed renders someone had to make.
 2. **jackiezhang.co.za/about** — Torn-edge grid paper, a typed "Senior level" label, a taped note listing "I'm a product designer but I'm also…", then cards for "What gives me energy" and "What fuels my soul" in different handwriting fonts. *Note:* includes a small signed polaroid of the person; it is not the centre.
 3. **hipuku.dev/about** — "Hello" in gradient letters; inline links underlined in the colour of the section they lead to; hand-drawn squiggle arrows label "journey" and "recognition" in the margin; recognition is set like a bibliography.
 4. **chester.how** — Intro paragraph in grey with keywords in black; each keyword is a link with its own coloured underline on hover. Tiles beside it carry status chips ("NOW BREWING", "READING"). *Note:* some tiles are personal photos.
@@ -186,8 +186,8 @@ I opened four. Ranked:
 
 ### 2.9 Contact and footer
 
-1. **cydstumpel.nl** — The hero doodles fall again into a black panel that holds the nav. *Why:* the page ends where it began.
-2. **salonidhawan.com** — A scalloped edge leads to a darker band with links, then an illustrated village in the site's indigo with rain falling. City, time and temperature sit above it. *I did not verify whether the rain follows live weather.*
+1. **salonidhawan.com** — A scalloped edge leads to a darker band with links, then an illustrated village in the site's indigo. The scene follows the real weather in the person's city: it asks a free weather service (Open-Meteo) for the temperature and conditions. I tested it by faking the reply. Rain gives clouds, puddles and an umbrella; a clear December night gives stars and snow on the ground. The artwork also has spring, summer and autumn parts I did not see. *Why:* a footer that is different each visit, and it tells you where the person is without saying so. *Moved up from #2 once I had checked that the weather is live.*
+2. **cydstumpel.nl** — The hero doodles fall again into a black panel that holds the nav. *Why:* the page ends where it began.
 3. **zll.me** — A cursor types the email address in huge letters and the link rows are drawn one by one. Then "BUILD COMPLETE", "THE END", and film credits: the person as director, the three agents as crew, the city as location. *Why:* it finishes the story the opening started. *Catch:* it leans on the rest of the page being a build. The two above hold up on their own.
 4. **hellodani.co** — A full-width field of flowers in the five brand colours with one line of text in the middle.
 5. **jackiezhang.co.za** — A checklist card with a "let's chat!" button, a doodled computer, a scrolling marquee and a signature.
@@ -308,7 +308,7 @@ Ordered by how usable they are for a content-first portfolio.
 |------|------------------|------|
 | [craftz.dog](https://www.craftz.dog/) | Voxel campsite as the whole navigation; hovering an object shows a tooltip and rewrites the glass-wall text. Dragging empty space did not move the camera in my test. | WATCHED |
 | [lakshya.space](https://www.lakshya.space/) | Dust particles behind the hero and a rotating wireframe polyhedron beside the about text. 3D as garnish on an HTML page. | WATCHED |
-| [nelsonlai.dev](https://nelsonlai.dev/) | Rendered hardware objects. I did not check whether they are live 3D or pre-rendered images. | WATCHED |
+| [nelsonlai.dev](https://nelsonlai.dev/) | Rendered hardware objects. The one on the About page is flat pre-rendered pictures, not live 3D. I did not check the others. | WATCHED |
 | [ibelick.com](https://ibelick.com/) | One pixelated moss island; its surface shifted slightly between frames. | WATCHED |
 | [jonsaxton.com](https://www.jonsaxton.com/) | Particle clouds that re-form into each project image. | WATCHED |
 | [carterogunsola.com](https://carterogunsola.com/) | Curved screen and glass tiles. | WATCHED |
@@ -481,10 +481,10 @@ You like how zll.me uses its cursors, so they do not have to stop at the hero. T
 |---------|---------------|-------------------|-------------------------|
 | Hero | Name, headline, button | The project list (done in the prototype) | Waves, then types |
 | Projects | Heading, first project | The other project cards, one per cursor | At the old desktop computer |
-| Work experience | Heading, years, role names | The timeline bars, drawn to length | Lifts |
-| About | The text | The photos or tiles beside it | Looks around |
+| Work experience | Heading, role names, dates | The weight plates, one per role | Lifts |
+| About | The text and the gadget | The slide cards beside it | On the gadget's screen |
 | Contact | Email address and button | The link rows | Waves the flag |
-| Footer | Everything | Nothing. The status reads "Built" and the credits list the cursors and the mascot as crew | Peeks in |
+| Footer | Everything | Nothing. The status reads "Built" and the credits list the cursors and the mascot as crew | Lives in the weather scene |
 
 Three rules that fix zll.me's weak spots:
 
@@ -523,9 +523,9 @@ Each section gets one scene that fits its theme. The first two rows are your pic
 | Section | Scene | Card line | Why it fits | Layout to borrow |
 |---------|-------|-----------|-------------|------------------|
 | Arrival / hero | 06 Greeter, then 13 Builder | "Oh, hello there." | Waves at the visitor, then gets to work building the list. In the prototype. | Scoped swarm (11.1) |
-| Work experience | 04 Workout | "One more rep." | Each role is another rep. It lifts once as the section enters. | mackenziechild.me duration-scaled timeline |
-| About | 17 Scout | "What's over there?" | Looks in every direction, which suits an introduction. | nelsonlai.dev four-chapter viewer; hipuku.dev margin notes |
-| Projects | 25 Classic | "They don't make them like this." | Sits at a chunky green desktop computer. Keeps the laptop for the hero, so the two sections do not repeat. | salonidhawan.com hover list, lakshya.space redrawn UI mocks, or cydstumpel.nl stacking cards |
+| Work experience | 04 Workout | "One more rep." | Each role is another rep. It lifts once as the section enters. | Open. You ruled out mackenziechild.me's timeline bars. My suggestion, not from a reference: each job is a weight plate on the mascot's bar. Pick a plate to read that job; each new job makes the bar heavier. |
+| About | Several, one per slide | Each scene's own card line | The gadget's screen plays the mascot scenes you already have, so no new artwork is needed for the slides. | Your pick: the nelsonlai.dev gadget and its numbered slide cards, not its life-story content. Draw your own gadget in the mascot's pixel style. |
+| Projects | 25 Classic | "They don't make them like this." | Sits at a chunky green desktop computer. Keeps the laptop for the hero, so the two sections do not repeat. | Open. You ruled out cydstumpel.nl's stacking cards and salonidhawan.com's hover list. Next to look at: lakshya.space redrawn UI mocks. |
 | Case study: problem | 23 Thinker | "Give it a moment." | Eyes shut under a thought bubble. | andreas.vision: outcome headline, meta row, sticky section rail |
 | Case study: insight | 24 Inventor | "Oh! Got it." | The light bulb comes on. | same page |
 | Case study: result | 03 Celebration | "Little wins, big feelings." | Confetti, once, beside the outcome. | same page |
@@ -535,7 +535,7 @@ Each section gets one scene that fits its theme. The first two rows are your pic
 | Contact | 02 Cheerleader | "Go on. You've got this." | Waves a flag at the person deciding whether to write. | lakshya.space question + labelled grid |
 | Contact: sent | 27 Host | "Everyone's invited." | Throws confetti left and right. Different from the case-study one. | — |
 | Contact: error | 35 Reviewer | "Pushed to main." | It is a facepalm. | — |
-| Footer | 07 Lurker | "Just checking in." | Peeks in from the left edge, so it needs no extra layout. | cydstumpel.nl (hero motif returns) |
+| Footer | Depends on the weather: 36 Napper at night, 12 Daydreamer when cloudy, 29 Islander from 32°C, 18 Observer under an umbrella in rain, 07 Lurker otherwise | None shown | Built, in `footer.html`: a pixel Gurgaon (towers, cranes, metro, auto) that follows the city's real weather, clock and sunset. The road floods when it rains. No snow scene, because it does not snow there. | salonidhawan.com live-weather footer, as an idea; the drawing is its own |
 | 404 | 33 Overthinker | "Too many tabs open." | Dizzy, with spiral eyes. | — |
 | Loading | 05 Stroller | "Out for a stroll." | Walks across, so it doubles as progress. | — |
 | Visitor idle | 36 Napper | "Five more minutes." | Falls asleep if nothing happens for a while, wakes on movement. | — |
