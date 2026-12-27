@@ -1,5 +1,5 @@
-// Draws a pixel Gurgaon on a small canvas, one canvas pixel per art pixel, scaled up by CSS.
-// The city is painted once per size and palette; only what moves is redrawn, ten times a second.
+// Draws a pixel Gurgaon. The city is painted once per size and palette, one canvas pixel per art pixel, then scaled up.
+// What moves is redrawn every frame and placed on real screen pixels, so it glides while the art stays blocky.
 
 export const PALETTES = {
   day: {
@@ -190,11 +190,17 @@ function drawAuto(box, x, y, dark) {
 
 export function createSkyline(canvas) {
   const ctx = canvas.getContext('2d');
-  const box = (color, x, y, w, h) => { ctx.fillStyle = color; ctx.fillRect(Math.round(x), Math.round(y), w, h); };
-  let W = 0;
+  let W = 0; // size in art pixels
   let H = 0;
+  let k = 1; // canvas pixels per art pixel
   let view = null;
-  let t = 0;
+  let t = 0; // tenths of a second
+  let ghost = null; // the last picture of the previous weather, fading out on top of the new one
+  let ghostAlpha = 0;
+  const snap = v => Math.round(v * k) / k;
+  const box = (color, x, y, w, h) => { ctx.fillStyle = color; ctx.fillRect(snap(x), snap(y), w, h); };
+  const wrap = (v, n) => ((v % n) + n) % n;
+  const faded = (alpha, paint) => { ctx.globalAlpha = alpha; paint(); ctx.globalAlpha = 1; };
 
   function prepare(state) {
     const { sky, weather } = state;
@@ -226,26 +232,32 @@ export function createSkyline(canvas) {
       art: cloudShape(rnd, p.cloud), x: ((i + rnd() * .6) / count) * (W + 80), y: 2 + Math.floor(rnd() * 24), speed: .06 + rnd() * .08,
     }));
     const stars = clear && name === 'night' ? Array.from({ length: Math.round(W / 6) }, () => [Math.floor(rnd() * W), Math.floor(rnd() * (H - ROAD - 40))]) : [];
-    const drops = wet ? Array.from({ length: Math.round(W * (weather === 'storm' ? .5 : .32)) }, () => [rnd() * (W + 40), rnd() * H, 3 + Math.floor(rnd() * 2)]) : [];
+    const drops = wet ? Array.from({ length: Math.round(W * (weather === 'storm' ? .5 : .32)) }, (_, i) => [rnd() * (W + 40), rnd() * H, 3 + (i % 3), 8 + (i % 3) * 2]) : [];
     return { p, name, wet, weather, back, city, cranes, clouds, stars, drops, dark: name === 'night' || name === 'dusk' };
   }
 
   function draw() {
     if (!view) return;
     const { p, dark } = view;
+    ctx.setTransform(k, 0, 0, k, 0, 0);
     ctx.drawImage(view.back.canvas, 0, 0);
-    view.stars.forEach(([x, y], i) => { if ((i * 7 + (t >> 3)) % 13) box(i % 4 ? p.soft : p.fg, x, y, 1, 1); });
-    view.clouds.forEach(c => ctx.drawImage(c.art, Math.round((c.x + t * c.speed) % (W + 80)) - 70, c.y));
+    // Each star dims and comes back in its turn.
+    view.stars.forEach(([x, y], i) => {
+      const turn = (i * 7 + t / 8) % 13;
+      faded(turn < 2 ? Math.abs(1 - turn) : 1, () => box(i % 4 ? p.soft : p.fg, x, y, 1, 1));
+    });
+    view.clouds.forEach(c => ctx.drawImage(c.art, snap((c.x + t * c.speed) % (W + 80)) - 70, c.y));
 
-    // One bolt every nine seconds, so it never strobes.
-    const bolt = view.weather === 'storm' && t % 90 < 2;
-    if (bolt) {
-      const bx = Math.round(W * (.3 + .5 * ((t / 90) % 3) / 3));
-      [[0, 0], [-3, 9], [2, 18], [-2, 27], [1, 36]].forEach(([dx, dy]) => box(p.orb, bx + dx, 14 + dy, 3, 9));
+    // One bolt every nine seconds, so it never strobes. It holds briefly, then fades.
+    const flash = view.weather === 'storm' ? t % 90 : 90;
+    if (flash < 5) {
+      const bx = Math.round(W * (.3 + .5 * (Math.floor(t / 90) % 3) / 3));
+      faded(Math.min(1, (5 - flash) / 3), () => [[0, 0], [-3, 9], [2, 18], [-2, 27], [1, 36]].forEach(([dx, dy]) => box(p.orb, bx + dx, 14 + dy, 3, 9)));
     }
 
     ctx.drawImage(view.city.canvas, 0, 0);
-    if (dark && t % 20 < 10) view.cranes.forEach(([x, y]) => box('#ef6a4c', x, y, 2, 1));
+    // The crane's warning light swells and dims every two seconds.
+    if (dark) faded(Math.min(1, Math.max(0, .5 + Math.sin(t * Math.PI / 10))), () => view.cranes.forEach(([x, y]) => box('#ef6a4c', x, y, 2, 1)));
 
     const trainRun = W + 200;
     drawTrain(box, ((t * 2) % trainRun) - 80, H - DECK, p, dark || view.name === 'grey');
@@ -254,32 +266,54 @@ export function createSkyline(canvas) {
 
     if (view.wet) {
       for (let i = 0; i < W / 9; i++) {
-        const x = (i * 37 + (t >> 2) * 5) % W;
+        const x = (i * 37 + t * 1.25) % (W + 6) - 6;
         box(p.wet, x, H - ROAD + 2 + (i * 5) % (ROAD - WALK - 3), 3 + (i % 3), 1);
       }
-      view.drops.forEach(([x, y, len], i) => {
-        const dy = (y + t * 5 + i) % (H - WALK);
-        const dx = (x - t * 1.25 + W * 40) % (W + 40);
-        box(p.wet, dx, dy, 1, len);
-      });
+      // Longer drops fall faster, which reads as nearer. All of them lean the same way.
+      view.drops.forEach(([x, y, len, fall]) => box(p.wet, wrap(x - t * fall / 4, W + 40), (y + t * fall) % (H - WALK), 1, len));
     }
 
     if (view.weather === 'fog') {
-      ctx.globalAlpha = .3;
-      for (let band = 0; band < 5; band++) {
-        for (let x = 0; x < W; x += 8) {
-          const top = H - 14 - band * 14 - Math.round(4 * Math.sin((x + band * 50 + (t >> 2)) / 26));
-          box(dark ? '#8fa79b' : '#dfe7e0', x, top, 8, H - top);
+      faded(.3, () => {
+        for (let band = 0; band < 5; band++) {
+          for (let x = 0; x < W; x += 8) {
+            const top = snap(H - 14 - band * 14 - 4 * Math.sin((x + band * 50 + t / 4) / 26));
+            box(dark ? '#8fa79b' : '#dfe7e0', x, top, 8, H - top);
+          }
         }
-      }
-      ctx.globalAlpha = 1;
+      });
+    }
+
+    if (ghost) {
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      faded(ghostAlpha, () => ctx.drawImage(ghost, 0, 0));
     }
   }
 
   return {
     PALETTE: () => view.p,
-    size(w, h) { W = canvas.width = w; H = canvas.height = h; },
-    set(state) { view = prepare(state); draw(); },
-    tick() { t += 1; draw(); },
+    size(w, h, scale) {
+      if (w === W && h === H && scale === k) return;
+      W = w;
+      H = h;
+      k = scale;
+      canvas.width = W * k;
+      canvas.height = H * k;
+      ctx.imageSmoothingEnabled = false; // resizing a canvas resets this
+      ghost = null;
+    },
+    // With keep, the current picture stays on top until fade() has taken it to 0.
+    set(state, keep = false) {
+      if (keep) {
+        const copy = layer(canvas.width, canvas.height);
+        copy.ctx.drawImage(canvas, 0, 0);
+        ghost = copy.canvas;
+        ghostAlpha = 1;
+      } else ghost = null;
+      view = prepare(state);
+      draw();
+    },
+    fade(alpha) { ghostAlpha = alpha; if (alpha <= 0) ghost = null; },
+    tick(seconds) { t += seconds * 10; draw(); },
   };
 }

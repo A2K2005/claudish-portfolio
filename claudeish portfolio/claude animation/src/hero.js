@@ -9,7 +9,7 @@ import eyesSvg from '../assets/clawd/eyes-only.svg?raw';
 
 const SEEN = 'hero-built';
 // How fast the agents work. Higher is faster; 1 is the library's own pace.
-const BUILD_SPEED = 3.5;
+const BUILD_SPEED = 3;
 
 const html = document.documentElement;
 const mascot = document.getElementById('mascot');
@@ -52,6 +52,19 @@ function loadSwarm() {
   });
 }
 
+// The library's own trips crawl, then snap through the middle at four times their average speed, which at this
+// BUILD_SPEED looks like teleporting. A sine curve takes the same time and stays near an even pace.
+const glide = p => .5 - Math.cos(Math.PI * p) / 2;
+const smoother = Swarm => class extends Swarm {
+  _travel(agent, target, seconds = .5) {
+    const { x, y } = agent;
+    return this.clock.tween(seconds, glide, p => {
+      const to = target(); // read every frame, because the page can scroll during a trip
+      this._place(agent, x + (to.x - x) * p, y + (to.y - y) * p);
+    });
+  }
+};
+
 // Say hello, take the laptop out, type while the agents build the list, put it away.
 function build() {
   building = true;
@@ -73,7 +86,7 @@ function build() {
     const box = mascot.getBoundingClientRect();
     const cell = box.width / 24;
     const from = { x: box.right + cell * 5, y: box.bottom - cell * 5 };
-    new window.CursorSwarm({
+    new (smoother(window.CursorSwarm))({
       root: '#build',
       cursors: 3,
       names: ['layout', 'words', 'details'],
