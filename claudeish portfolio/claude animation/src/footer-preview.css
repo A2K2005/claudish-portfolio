@@ -1,0 +1,21 @@
+/* Only for footer.html, the page for trying each weather. */
+@import './page.css';
+
+body { background: var(--paper); color: var(--ink); }
+
+.try { padding: 64px var(--edge) 96px; }
+.try h1 { margin: 0 0 8px; font-size: 36px; font-weight: 500; line-height: 40px; letter-spacing: -.02em; }
+.try p { margin: 0 0 24px; color: var(--ink-soft); }
+.try div { display: flex; flex-wrap: wrap; gap: 8px; }
+.try button {
+  min-block-size: 44px;
+  padding: 8px 16px;
+  border: 0;
+  background: var(--row);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.try button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+@media (hover: hover) { .try button:not([aria-pressed="true"]):hover { background: var(--row-hover); } }
+@media (max-width: 760px) { .try { padding-block: 40px 56px; } }

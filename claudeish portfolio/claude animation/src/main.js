@@ -277,7 +277,7 @@ Object.entries(measured).forEach(([name, build]) => {
     updatePlayback();
   }).observe(stage);
 });
-if (paused) document.getElementById('motion-note').textContent = 'Reduced motion is on. Press Play all when you’re ready.';
+if (paused) document.getElementById('motion-note').hidden = false;
 // Render the first frame even when motion preferences disable autoplay.
 scenes.forEach(tl => tl.seek(.001));
 updatePlayback();

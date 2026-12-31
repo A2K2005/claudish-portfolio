@@ -1,5 +1,6 @@
 import { gsap } from 'gsap';
 import './footer.css';
+import markup from './footer-markup.html?raw';
 import { clip, player, range, sprite } from './mascot.js';
 import { createSkyline } from './skyline.js';
 import { readWeather } from './weather.js';
@@ -15,7 +16,9 @@ const HOT = 32; // °C, from here the mascot dresses for summer
 const REFRESH = 10 * 60 * 1000;
 const FADE = .6; // seconds from one weather to the next
 
+// The gallery and the preview page share one footer.
 const footer = document.getElementById('footer');
+footer.innerHTML = markup;
 const stage = document.getElementById('stage');
 const canvas = document.getElementById('skyline');
 const mascot = document.getElementById('mascot');

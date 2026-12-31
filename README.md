@@ -8,16 +8,16 @@ claudeish portfolio/
     ├── assets/       # extracted SVG geometry, with the Clawd sprites in clawd/
     ├── src/          # GSAP animation orchestration and styles
     ├── vendor/       # cursor-swarm.js, used by the hero
-    ├── index.html    # the gallery
+    ├── index.html    # the gallery, ending in a pixel Gurgaon that follows the real weather
     ├── hero.html     # portfolio hero prototype, placeholder copy
-    ├── footer.html   # footer prototype: a pixel Gurgaon that follows the real weather
+    ├── footer.html   # the same footer, with buttons to try each weather
     └── package.json
 references/
 ├── REFERENCES.md     # ranked portfolio references, by section
 └── sheets-sm/        # screenshots used in it
 ```
 
-With the dev server running, the hero is at `/hero.html` and the footer at `/footer.html`. To move the footer to another city, change `CITY` in `src/footer.js`.
+With the dev server running, the gallery is at `/`, the hero at `/hero.html` and the weather buttons at `/footer.html`. To move the footer to another city, change `CITY` in `src/footer.js`.
 
 ## Run the animation gallery
 
